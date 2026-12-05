@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bn1lyak5s2iti"]
+
+[ext_resource type="Script" uid="uid://ckp2jhig3wcbg" path="res://player.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://ds8n5gts4jiwn" path="res://spawner.gd" id="2_0xm2m"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ig7tw"]
+sky_material = SubResource("ProceduralSkyMaterial_7dm0k")
+
+[sub_resource type="Environment" id="Environment_0xm2m"]
+background_mode = 2
+sky = SubResource("Sky_ig7tw")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mti6b"]
+albedo_color = Color(0, 0.27214152, 0.2721415, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4kxuq"]
+material = SubResource("StandardMaterial3D_mti6b")
+size = Vector2(12, 200)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4kxuq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4kxuq"]
+
+[node name="Main" type="Node3D" unique_id=1936693944]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2059279015]
+environment = SubResource("Environment_0xm2m")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=291364968]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="River" type="MeshInstance3D" parent="." unique_id=550509764]
+mesh = SubResource("PlaneMesh_4kxuq")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=316218039]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 4.5, 6.5)
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=190114885]
+script = ExtResource("1_ig7tw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1976511229]
+transform = Transform3D(0.6, 0, 0, 0, -2.6226834e-08, -0.6, 0, 0.6, -2.6226834e-08, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_4kxuq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/MeshInstance3D" unique_id=1153620847]
+shape = SubResource("BoxShape3D_4kxuq")
+
+[node name="Spawner" type="Node3D" parent="." unique_id=148201687]
+script = ExtResource("2_0xm2m")
